@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171329">
+    <meta name="description" content="Play Rock Paper Scissors against the computer.">
+    <title>Rock Paper Scissors | Play Now</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <div class="logo">RPS<span>.</span></div>
+            <span class="game-label">THE CLASSIC GAME</span>
+            <h1>Rock Paper Scissors</h1>
+            <p class="sub">A little luck. A little strategy. A lot of fun.</p>
+        </header>
+        
+<section class="player-profile">
+    <div class="profile-heading">
+        <h2>Player Profile</h2>
+        <span id="currentPlayer">Not playing</span>
+    </div>
+
+    <div class="name-form">
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+            maxlength="30"
+            autocomplete="nickname"
+        >
+
+        <button id="saveName">Save Name</button>
+    </div>
+</section>
+
+        <section class="scoreboard" aria-label="Game scores">
+            <div class="score-card">
+                <span class="score-label">YOUR WINS</span>
+                <strong id="w">0</strong>
+            </div>
+
+            <div class="score-card">
+                <span class="score-label">DRAWS</span>
+                <strong id="t">0</strong>
+            </div>
+
+            <div class="score-card">
+                <span class="score-label">CPU WINS</span>
+                <strong id="l">0</strong>
+            </div>
+        </section>
+
+        <section class="game-section">
+
+            <div class="section-heading">
+                <h2>Make your move</h2>
+                <span class="live-indicator">● LIVE GAME</span>
+            </div>
+
+            <div class="arena">
+
+                <div class="player">
+                    <div class="hand" id="you">
+                        <span id="you-emoji">❔</span>
+                    </div>
+                    <span class="player-label">YOU</span>
+                </div>
+
+                <div class="versus">VS</div>
+
+                <div class="player">
+                    <div class="hand" id="cpu">
+                        <span id="cpu-emoji">❔</span>
+                    </div>
+                    <span class="player-label">COMPUTER</span>
+                </div>
+
+            </div>
+
+            <div id="result" class="result" role="status" aria-live="polite">
+                Ready to play?
+            </div>
+
+            <p id="details" class="details">
+                Choose your move below to start.
+            </p>
+
+        </section>
+
+        <section class="choice-section">
+            <h2>Choose your weapon</h2>
+
+            <div class="choices">
+
+                <button class="choice" data-c="0" aria-label="Choose Rock">
+                    <span class="choice-emoji">✊</span>
+                    <span class="choice-name">Rock</span>
+                    <span class="shortcut">PRESS R</span>
+                </button>
+
+                <button class="choice" data-c="1" aria-label="Choose Paper">
+                    <span class="choice-emoji">✋</span>
+                    <span class="choice-name">Paper</span>
+                    <span class="shortcut">PRESS P</span>
+                </button>
+
+                <button class="choice" data-c="2" aria-label="Choose Scissors">
+                    <span class="choice-emoji">✌️</span>
+                    <span class="choice-name">Scissors</span>
+                    <span class="shortcut">PRESS S</span>
+                </button>
+
+            </div>
+        </section>
+
+        <button class="reset" id="reset">
+            ↻ &nbsp; Reset Game
+        </button>
+
+<section class="history-section">
+    <div class="history-heading">
+        <h2>Game History</h2>
+        <button id="refreshHistory">↻ Refresh</button>
+    </div>
+
+    <p id="historyMessage">
+        Your previous games will appear here.
+    </p>
+
+    <div class="history-list" id="historyList"></div>
+</section>
+
+        <footer>
+            Made for fun. Built for the challenge.
+        </footer>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
